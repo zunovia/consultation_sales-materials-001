@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI業務改善 無料診断 | 5S × AI コンサルティング</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--t:#0D9488;--tl:#CCFBF1;--td:#065F53;--nv:#0A1628;--am:#F59E0B;--al:#FEF3C7;--gn:#10B981;--gl:#D1FAE5;--g0:#F0FDFA;--g1:#F8FAFC;--g2:#E2E8F0;--g4:#94A3B8;--g6:#475569;--g9:#0F172A;--r:12px;--s:8px}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--g0);color:var(--g9);line-height:1.7;-webkit-font-smoothing:antialiased}
+.w{max-width:680px;margin:0 auto;padding:24px 20px 80px}
+header{text-align:center;padding:40px 0 24px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--t);letter-spacing:.5px;margin-bottom:14px}
+.logo-d{width:8px;height:8px;background:var(--t);border-radius:50%}
+h1{font-size:24px;font-weight:900;color:var(--nv);line-height:1.4;margin-bottom:10px}
+h1 em{color:var(--t);font-style:normal}
+.hero-sub{font-size:14px;color:var(--g6);max-width:460px;margin:0 auto}
+.si{display:flex;justify-content:center;gap:8px;margin-bottom:24px}
+.sd{width:10px;height:10px;border-radius:50%;background:var(--g2);transition:all .3s}
+.sd.active{background:var(--t);width:28px;border-radius:5px}.sd.done{background:var(--t)}
+.sl{text-align:center;font-size:12px;color:var(--g4);margin-bottom:20px}
+.page{display:none}.page.show{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.qc{background:#fff;border:2px solid transparent;border-radius:var(--r);margin-bottom:10px;cursor:pointer;transition:all .2s;padding:16px 18px;display:flex;align-items:flex-start;gap:12px}
+.qc:hover{border-color:var(--g2)}.qc.on{border-color:var(--t);background:linear-gradient(135deg,#F0FDFA,#CCFBF1)}
+.qc.on .cb{background:var(--t);border-color:var(--t)}.qc.on .ck{opacity:1}
+.cb{width:24px;height:24px;min-width:24px;border-radius:6px;border:2px solid var(--g2);display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:1px}
+.ck{opacity:0;transition:opacity .15s}.qb{flex:1}
+.qn{font-size:11px;font-weight:700;color:var(--t);letter-spacing:1px;margin-bottom:3px}
+.qt{font-size:15px;font-weight:700;color:var(--nv);line-height:1.5}
+.qs{font-size:12px;color:var(--g6);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tag{font-size:10px;padding:2px 9px;border-radius:20px;font-weight:500}
+.tag-ai{background:var(--tl);color:var(--td)}.tag-5s{background:var(--gl);color:#065F46}
+.cbar{text-align:center;font-size:13px;color:var(--g6);margin:16px 0 8px}.cbar strong{color:var(--t);font-size:16px}
+.nb{display:block;width:100%;max-width:320px;margin:20px auto 0;padding:14px;font-size:15px;font-weight:700;border:none;border-radius:var(--s);cursor:pointer;transition:all .2s}
+.nb:disabled{opacity:.4;cursor:not-allowed}
+.bn{background:var(--t);color:#fff}.bn:hover:not(:disabled){background:var(--td);transform:translateY(-1px)}
+.bb{background:transparent;color:var(--g6);border:1.5px solid var(--g2);margin-top:10px}.bb:hover{border-color:var(--g4)}
+.sc{background:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:12px;border-left:4px solid var(--t)}
+.sc-q{font-size:14px;font-weight:700;color:var(--nv);margin-bottom:4px}
+.sc-type{font-size:11px;color:var(--g4);margin-bottom:10px;padding:3px 10px;background:var(--g1);border-radius:12px;display:inline-block}
+.sr{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sr-l{font-size:12px;color:var(--g6);min-width:100px}.sr-i{flex:1;accent-color:var(--t)}
+.sr-v{font-size:13px;font-weight:700;color:var(--nv);min-width:90px;text-align:right}
+.sc-res{font-size:13px;color:var(--t);font-weight:700;margin-top:10px;padding-top:10px;border-top:1px solid var(--g2)}
+.sc-ref{font-size:11px;color:var(--g4);margin-top:6px;line-height:1.5}
+.tb{background:var(--nv);color:#fff;border-radius:var(--r);padding:16px 20px;text-align:center;margin:16px 0;position:sticky;bottom:12px;z-index:10}
+.tb-l{font-size:12px;color:var(--g4)}.tb-v{font-size:28px;font-weight:900;color:var(--tl);margin-top:2px}.tb-s{font-size:11px;color:var(--g4);margin-top:4px}
+.rh{text-align:center;margin-bottom:24px}.rsc{font-size:48px;font-weight:900;color:var(--t)}.rsc span{font-size:20px;color:var(--g4)}
+.rmsg{font-size:16px;font-weight:700;color:var(--nv);margin-top:6px}.rbd{font-size:13px;color:var(--g6);margin-top:8px;line-height:1.7;max-width:500px;margin-left:auto;margin-right:auto}
+.smc{background:#fff;border-radius:var(--r);border:2px solid var(--t);padding:20px;margin-bottom:20px}
+.smt{font-size:14px;font-weight:700;color:var(--nv);margin-bottom:12px}
+.smg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.smv{background:var(--g1);border-radius:var(--s);padding:10px;text-align:center}
+.smv .h{font-size:11px;color:var(--g4)}.smv .v{font-size:18px;font-weight:900;color:var(--t);margin-top:2px}.smv .u{font-size:11px;color:var(--g6)}
+.ai-t{font-size:14px;font-weight:700;color:var(--nv);margin-bottom:10px}
+.ai-i{background:var(--g1);border-radius:var(--s);padding:13px 15px;margin-bottom:8px;border-left:4px solid var(--t)}
+.ai-q{font-size:13px;font-weight:700;color:var(--td);margin-bottom:4px}.ai-p{font-size:12px;color:var(--g6);line-height:1.7}
+.disc{background:var(--al);border-radius:var(--s);padding:14px 16px;margin-bottom:24px;border-left:4px solid var(--am)}
+.disc p{font-size:12px;color:#92400E;line-height:1.7}.disc strong{font-weight:700}
+.fs{background:#fff;border-radius:var(--r);padding:20px;margin-bottom:20px;border:1px solid var(--g2)}
+.ft{font-size:15px;font-weight:700;color:var(--nv);margin-bottom:16px}
+.fl{position:relative;padding-left:28px}.fl::before{content:'';position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:var(--tl)}
+.fi{position:relative;margin-bottom:16px}.fi:last-child{margin-bottom:0}.fi::before{content:'';position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--t);border:3px solid var(--tl)}
+.fi-h{font-size:14px;font-weight:700;color:var(--nv)}.fi-d{font-size:12px;color:var(--g6);margin-top:2px;line-height:1.6}
+.ps{background:#fff;border-radius:var(--r);padding:20px;margin-bottom:20px;border:1px solid var(--g2)}
+.pst{font-size:15px;font-weight:700;color:var(--nv);margin-bottom:14px}
+.ptb{width:100%;border-collapse:collapse;font-size:13px}
+.ptb th{text-align:left;padding:10px 12px;background:var(--nv);color:#fff;font-weight:500;font-size:12px}
+.ptb td{padding:10px 12px;border-bottom:1px solid var(--g2)}.ptb tr:last-child td{border-bottom:none}
+.pc{font-weight:700;color:var(--nv)}.pv{font-weight:700;color:var(--t);text-align:right;white-space:nowrap}
+.pn{font-size:11px;color:var(--g4);margin-top:4px}.pf{background:var(--tl);color:var(--td);font-size:11px;padding:2px 8px;border-radius:12px;font-weight:700}
+.pd{font-size:12px;color:var(--g6);margin-top:12px;line-height:1.7;padding:12px 14px;background:var(--g1);border-radius:var(--s)}.pd strong{color:var(--nv)}
+.caseb{background:var(--g1);border-radius:var(--s);padding:14px 16px;margin-bottom:20px;border-left:4px solid var(--t)}
+.casel{font-size:11px;font-weight:700;color:var(--t);letter-spacing:1px;margin-bottom:5px}.caset{font-size:12px;color:var(--g6);line-height:1.7}
+.cta{background:var(--nv);border-radius:var(--r);padding:28px 24px;text-align:center}
+.cta h3{color:#fff;font-size:17px;font-weight:700;margin-bottom:6px}.cta-sub{color:var(--g4);font-size:13px;margin-bottom:18px;line-height:1.6}
+.cta-btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+.cta-b{display:inline-block;background:var(--t);color:#fff;font-size:14px;font-weight:700;padding:12px 28px;border-radius:var(--s);text-decoration:none;border:none;cursor:pointer;transition:all .2s;width:100%;max-width:340px;text-align:center}
+.cta-b:hover{background:var(--td);transform:translateY(-1px)}.cta-g{background:transparent;border:1.5px solid var(--g4);color:#fff}.cta-g:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.cta-c{margin-top:14px;font-size:12px;color:var(--g4)}.cta-c a{color:var(--tl);text-decoration:none}
+footer{text-align:center;padding:28px 0;font-size:11px;color:var(--g4)}
+@media(max-width:480px){h1{font-size:21px}.w{padding:16px 14px 60px}.smg{grid-template-columns:1fr}.tb-v{font-size:22px}.ptb{font-size:12px}.ptb th,.ptb td{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="logo"><div class="logo-d"></div>5S &times; AI 業務改善コンサルティング</div>
+<h1>あなたの職場は<br><em>AI で改善</em>できるかもしれません</h1>
+<p class="hero-sub">当てはまるものをタップしてみてください。</p></header>
+<div class="si"><div class="sd active" id="d0"></div><div class="sd" id="d1"></div><div class="sd" id="d2"></div></div>
+<div class="sl" id="slbl">ステップ 1 / 3 ─ 当てはまるものを選択</div>
+<div class="page show" id="p1"><div id="qs"></div><div class="cbar">選択数: <strong id="cnt">0</strong> / 10</div>
+<button class="nb bn" id="b1" disabled onclick="go(2)">次へ（設定に進む）</button></div>
+<div class="page" id="p2"><div id="sls"></div>
+<div class="tb"><div class="tb-l">削減効果の合計（参考試算）</div><div class="tb-v" id="tv">&#165;0 /年</div><div class="tb-s" id="tss"></div></div>
+<button class="nb bn" onclick="go(3)">結果を見る</button><button class="nb bb" onclick="go(1)">戻って選び直す</button></div>
+<div class="page" id="p3">
+<div class="rh"><div class="rsc" id="rs">0<span> / 10</span></div><div class="rmsg" id="rm"></div><div class="rbd" id="rbd"></div></div>
+<div class="smc"><div class="smt">削減効果シミュレーション（参考試算）</div><div class="smg"><div class="smv"><div class="h">1日あたり</div><div class="v" id="vd">0</div><div class="u">円/日</div></div><div class="smv"><div class="h">月間（22日）</div><div class="v" id="vm">0</div><div class="u">円/月</div></div><div class="smv"><div class="h">年間（250日）</div><div class="v" id="vy">0</div><div class="u">円/年</div></div></div><div id="vy-extra" style="font-size:12px;color:var(--g6);margin-bottom:10px"></div><div style="font-size:11px;color:var(--g4);line-height:1.6">※ 上記はあくまで参考の試算です。実際の効果は業務内容や現場の状況によって異なります。</div></div>
+<div style="margin-bottom:24px"><div class="ai-t">該当した項目への改善のヒント</div><div id="advs"></div></div>
+<div class="disc"><p>上記の導入案はあくまで「きっかけ」としてのご提案です。<strong>実際には、それぞれの現場の状況・人員・予算・優先度に合わせて、一緒に最適な対応策を考えていきます。</strong>画一的なソリューションではなく、御社の現場を見ながらオーダーメイドで設計いたします。</p></div>
+<div class="fs"><div class="ft">導入までの流れ</div><div class="fl"><div class="fi"><div class="fi-h">1. 無料相談（メール or テレビ電話）</div><div class="fi-d">まずはお気軽にご連絡ください。メールまたはGoogle Meetで、御社の状況をお聞きします。費用は一切かかりません。</div></div><div class="fi"><div class="fi-h">2. 業務診断・ヒアリング</div><div class="fi-d">現場を拝見し（訪問 or オンライン）、5Sの視点でAI化できるポイントを洗い出します。</div></div><div class="fi"><div class="fi-h">3. ご提案・お見積もり</div><div class="fi-d">診断結果をもとに、具体的な改善プランと費用をご提示します。ご納得いただけた場合のみ、次のステップに進みます。</div></div><div class="fi"><div class="fi-h">4. 導入・構築</div><div class="fi-d">対象業務のAI化ツールを構築・納品します。担当者の方への操作説明も含まれています。</div></div><div class="fi"><div class="fi-h">5. 運用開始</div><div class="fi-d">一度導入すれば、その後はClaude AIに直接聞きながら、コンサルなしでも運用いただけます。継続サポートもご用意しています。</div></div></div></div>
+<div class="ps"><div class="pst">費用について</div><table class="ptb"><tr><th>項目</th><th style="text-align:right">費用</th></tr><tr><td><span class="pc">初回相談</span><br><span class="pn">メール or テレビ電話（Google Meet）</span></td><td class="pv"><span class="pf">無料</span></td></tr><tr><td><span class="pc">スポット導入</span><br><span class="pn">1業務のAI化構築・納品・担当者への操作説明込み</span></td><td class="pv">10〜15万円/件</td></tr><tr><td><span class="pc">Claude AI 利用料</span><br><span class="pn">最初の2ヶ月はMaxプラン推奨。その後はご判断でProプランへの移行も可能です</span></td><td class="pv">約15,000円/月<br><span style="font-size:11px;color:var(--g4);font-weight:400">（Pro移行後 約3,000円/月）</span></td></tr></table><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--g2)"><div style="font-size:13px;font-weight:700;color:var(--nv);margin-bottom:8px">継続サポート（オプション）</div><table class="ptb"><tr><td><span class="pc">フルサポート</span><br><span class="pn">月1回訪問 + メール随時 + テレビ電話（Google Meet）月1回<br>必要に応じてお電話でも対応いたします</span></td><td class="pv">15万円/月</td></tr><tr><td><span class="pc">メールサポート</span><br><span class="pn">メールでのご相談・随時対応</span></td><td class="pv">1.5万円/月</td></tr><tr><td><span class="pc">テレビ電話（単発）</span><br><span class="pn">Google Meet・1回1時間以内・予約制</span></td><td class="pv">1万円/回</td></tr></table></div><div class="pd"><strong>一度導入すれば、その後はClaude AIに直接質問しながら、コンサルなしでも運用していただけます。</strong>継続サポートは必須ではなく、必要に応じてお選びいただけるオプションです。</div></div>
+<div class="caseb"><div class="casel">参考事例</div><div class="caset">ある法人の経理事務で、手書き書類（活動報告書・日給請求書・時給換算表・銀行通帳）のExcel入力を自動化したところ、<strong>月の作業時間が2時間から15分に短縮</strong>できました。既存のExcel・会計ソフト・FAXの運用は一切変更していません。<br><span style="font-size:11px;color:var(--g4)">出典：自社実績（2025年）</span></div></div>
+<div class="cta"><h3>もしよろしければ、お気軽にご相談ください</h3><p class="cta-sub">「うちでもできるかな？」というご質問だけでも構いません。</p><div class="cta-btns"><a href="mailto:kaneda@surc.net?subject=%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&body=%E3%80%90AI%E6%A5%AD%E5%8B%99%E6%94%B9%E5%96%84%E8%A8%BA%E6%96%AD%E3%81%AE%E7%B5%90%E6%9E%9C%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%91%0A%0A%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E3%81%8A%E9%9B%BB%E8%A9%B1%E7%95%AA%E5%8F%B7%EF%BC%9A%0A%0A%E3%81%94%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%EF%BC%9A%0A" class="cta-b">メールで相談する</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kaneda@surc.net&amp;su=%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%E3%80%90AI%E6%A5%AD%E5%8B%99%E6%94%B9%E5%96%84%E8%A8%BA%E6%96%AD%E3%81%AE%E7%B5%90%E6%9E%9C%E3%82%92%E8%A6%8B%E3%81%A6%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%91%0A%0A%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E3%81%8A%E9%9B%BB%E8%A9%B1%E7%95%AA%E5%8F%B7%EF%BC%9A%0A%0A%E3%81%94%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%EF%BC%9A%0A" target="_blank" class="cta-b cta-g">Gmailで相談する</a></div><div class="cta-c">一般社団法人サーコミュニケーション ｜ <a href="mailto:kaneda@surc.net">kaneda@surc.net</a></div></div>
+<button class="nb bb" onclick="go(2)" style="margin-top:24px">設定画面に戻る</button></div></div>
+<footer>&#169; 2026 <a href="https://www.ryotakaneda.com/" target="_blank" style="color:var(--g4);text-decoration:underline">一般社団法人サーコミュニケーション</a> ｜ 5S &#215; AI 業務改善コンサルティング</footer>
+<script>
+var D=[{q:"手書きのものを、Excelに入力している",s:"請求書、納品書、勤怠表、活動報告書など",tags:[{t:"AI読み取りで自動化",c:"ai"}],prop:"紙の書類をスマホで撮影しPDF化すると、AIが手書き文字を読み取り、お使いのExcelフォーマットに自動で入力できる場合があります。",type:"A",rW:1200,rH:1.5,ref:"参考値はこれまでの改善経験をもとに計算しています。実績：経理事務で2時間→15分（87.5%削減）。"},{q:"FAXを使ってデータを送受信しているものがある",s:"届いた書類を手作業でデータ化している",tags:[{t:"PDF化→AI処理",c:"ai"}],prop:"FAXの運用自体を変える必要はありません。届いたFAXをスキャンしてPDF化し、AIに渡すだけで対応できる場合があります。",type:"A",rW:1200,rH:0.5,ref:"参考値はこれまでの改善経験をもとに計算しています。"},{q:"同じデータや数字を、2ヶ所以上に入力している",s:"Excelに入れたものを会計ソフトにも入れる、など",tags:[{t:"AIで自動連携",c:"ai"}],prop:"1回入力したデータを、AIが別のフォーマットに自動で変換・転記できる場合があります。",type:"A",rW:1200,rH:1.0,ref:"参考値はこれまでの改善経験をもとに計算しています。"},{q:"定型的な報告書やレポートに、毎月半日以上かかっている",s:"月次報告、棚卸集計など「毎月同じ作業」を繰り返している",tags:[{t:"AIで自動生成",c:"ai"}],prop:"データをExcelに入れるだけで、AIが分析・文章化まで行い、レポートを生成できる場合があります。",type:"A",rW:1200,rH:1.0,ref:"参考値はこれまでの改善経験をもとに計算しています。"},{q:"前任者のExcelをそのまま使って、仕様がよくわかっていない",s:"「触らないほうが安全」と思っているファイルがある",tags:[{t:"5Sで整理・見える化",c:"5s"}],prop:"ExcelファイルをAIに読み込ませると、構造や数式の意味を解説してくれます。5Sの考え方で見える化するお手伝いができます。",type:"A",rW:1200,rH:0.5,ref:"参考値はこれまでの改善経験をもとに計算しています。"},{q:"全体の工程を把握している人が、1，2人しかいない",s:"その人が休むと業務が止まるリスクがある",tags:[{t:"AIでマニュアル化",c:"ai"},{t:"5Sで標準化",c:"5s"}],prop:"業務手順をAIで文書化し、誰でも再現できる標準作業手順書を作成するお手伝いができます。",type:"B",rY:500,rP:20,ref:"参考値はこれまでの改善経験をもとに計算しています。属人化している担当者が離脱した場合の業務停滞コストを年収の20%と見積もっています。"},{q:"ベテラン社員の退職で、業務ノウハウが失われるリスクがある",s:"「あの人しかできない」作業がある",tags:[{t:"AIでナレッジ化",c:"ai"},{t:"5Sで標準化",c:"5s"}],prop:"ベテランの方の知識をAIで構造化し、検索できるナレッジベースにすることが可能です。",type:"B",rY:500,rP:20,ref:"参考値はこれまでの改善経験をもとに計算しています。ノウハウ喪失による生産性低下コストを年収の20%と見積もっています。"},{q:"よくデータや紙が紛失する",s:"「先月のデータが見つからない」が起きる",tags:[{t:"5Sで整理・整頓",c:"5s"},{t:"AIでデジタル化",c:"ai"}],prop:"5Sで紙の管理を改善しつつ、重要書類はスキャンしてAIが自動分類。検索できる状態にするお手伝いができます。",type:"C",rW:1200,ref:"参考値はこれまでの改善経験をもとに計算しています。トヨタ生産方式の5Sのうち「整理・整頓」（2S）の実施で10%の時間削減が見込めるとされており、作業員時給の1時間分としています。"},{q:"何かを探している時間が長い",s:"「探す」だけで毎日何十分も使っている",tags:[{t:"5Sで整理・整頓",c:"5s"},{t:"AIで検索自動化",c:"ai"}],prop:"5Sで置き場所を定め、デジタルファイルはAIで瞬時に検索できる仕組みを構築するお手伝いができます。",type:"C",rW:1200,ref:"参考値はこれまでの改善経験をもとに計算しています。トヨタ生産方式の5Sのうち「整理・整頓」（2S）の実施で10%の時間削減が見込めるとされており、作業員時給の1時間分としています。"},{q:"取引先から「DX対応」を求められているが、何をすればいいかわからない",s:"具体的な打ち手が見えない",tags:[{t:"5S×AIで段階的に対応",c:"ai"}],prop:"いきなり大きなシステムは不要かもしれません。小さな一歩から始めることも可能です。補助金のご案内もできます。",type:"B",rY:500,rP:20,ref:"参考値はこれまでの改善経験をもとに計算しています。DX対応の遅延による機会損失コストを担当者年収の20%と見積もっています。"}];
+var ckd=new Set(),vals={};
+function fmt(n){return Math.round(n).toLocaleString("ja-JP")}
+function initVals(){D.forEach(function(d,i){if(d.type==="A")vals[i]={w:d.rW,h:d.rH};else if(d.type==="B")vals[i]={y:d.rY,p:d.rP};else vals[i]={w:d.rW};})}
+initVals();
+function yearlyOf(i){var d=D[i],v=vals[i];if(d.type==="A")return Math.round(v.w*v.h)*250;if(d.type==="B")return Math.round(v.y*10000*(v.p/100));return Math.round(v.w*1)*250}
+function dailyOf(i){var d=D[i],v=vals[i];if(d.type==="A")return Math.round(v.w*v.h);if(d.type==="B")return 0;return Math.round(v.w*1)}
+var qsEl=document.getElementById("qs");
+D.forEach(function(d,i){var c=document.createElement("div");c.className="qc";c.innerHTML='<div class="cb"><svg class="ck" width="15" height="15" viewBox="0 0 16 16"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="qb"><div class="qn">Q'+(i+1)+'</div><div class="qt">'+d.q+'</div><div class="qs">'+d.s+'</div><div class="tags">'+d.tags.map(function(t){return'<span class="tag tag-'+t.c+'">'+t.t+"</span>"}).join("")+"</div></div>";c.onclick=function(){if(ckd.has(i))ckd.delete(i);else ckd.add(i);c.classList.toggle("on");document.getElementById("cnt").textContent=ckd.size;document.getElementById("b1").disabled=ckd.size===0};qsEl.appendChild(c)});
+function buildSliders(){var box=document.getElementById("sls");box.innerHTML="";Array.from(ckd).sort(function(a,b){return a-b}).forEach(function(i){var d=D[i],v=vals[i],card=document.createElement("div");card.className="sc";var tl,sh;if(d.type==="A"){tl="\u6642\u9593\u30d9\u30fc\u30b9\u306e\u524a\u6e1b";sh='<div class="sr"><span class="sr-l">\u62c5\u5f53\u8005\u306e\u6642\u7d66</span><input class="sr-i" type="range" min="900" max="3000" step="100" value="'+v.w+'" data-i="'+i+'" data-k="w"><span class="sr-v" id="wv'+i+'">'+fmt(v.w)+'\u5186</span></div><div class="sr"><span class="sr-l">\u524a\u6e1b\u898b\u8fbc\u307f/\u65e5</span><input class="sr-i" type="range" min="0.25" max="4" step="0.25" value="'+v.h+'" data-i="'+i+'" data-k="h"><span class="sr-v" id="hv'+i+'">'+v.h+'\u6642\u9593</span></div>'}else if(d.type==="B"){tl="\u5e74\u53ce\u30d9\u30fc\u30b9\u306e\u30ea\u30b9\u30af\u524a\u6e1b";sh='<div class="sr"><span class="sr-l">\u8a72\u5f53\u8005\u306e\u5e74\u53ce</span><input class="sr-i" type="range" min="300" max="800" step="10" value="'+v.y+'" data-i="'+i+'" data-k="y"><span class="sr-v" id="yv'+i+'">'+fmt(v.y)+'\u4e07\u5186</span></div><div class="sr"><span class="sr-l">\u524a\u6e1b\u898b\u8fbc\u307f</span><input class="sr-i" type="range" min="5" max="50" step="5" value="'+v.p+'" data-i="'+i+'" data-k="p"><span class="sr-v" id="pv'+i+'">'+v.p+'%</span></div>'}else{tl="5S\uff082S\uff09\u306b\u3088\u308b\u524a\u6e1b";sh='<div class="sr"><span class="sr-l">\u4f5c\u696d\u54e1\u306e\u6642\u7d66</span><input class="sr-i" type="range" min="900" max="3000" step="100" value="'+v.w+'" data-i="'+i+'" data-k="w"><span class="sr-v" id="wv'+i+'">'+fmt(v.w)+'\u5186</span></div>'}card.innerHTML='<div class="sc-q">Q'+(i+1)+". "+d.q+'</div><span class="sc-type">'+tl+"</span>"+sh+'<div class="sc-res" id="r'+i+'"></div><div class="sc-ref">'+d.ref+"</div>";card.querySelectorAll("input[type=range]").forEach(function(inp){inp.addEventListener("input",function(e){var idx=Number(e.target.dataset.i),k=e.target.dataset.k,val=Number(e.target.value);vals[idx][k]=val;var el2;if(k==="w"){el2=document.getElementById("wv"+idx);if(el2)el2.textContent=fmt(val)+"\u5186"}if(k==="h"){el2=document.getElementById("hv"+idx);if(el2)el2.textContent=val+"\u6642\u9593"}if(k==="y"){el2=document.getElementById("yv"+idx);if(el2)el2.textContent=fmt(val)+"\u4e07\u5186"}if(k==="p"){el2=document.getElementById("pv"+idx);if(el2)el2.textContent=val+"%"}calcItem(idx);calcTotal()})});box.appendChild(card);calcItem(i)});calcTotal()}
+function calcItem(i){var d=D[i],v=vals[i],el2=document.getElementById("r"+i);if(!el2)return;if(d.type==="A"){var dy=Math.round(v.w*v.h);el2.innerHTML=fmt(v.w)+"\u5186 \u00d7 "+v.h+"h = <strong>"+fmt(dy)+"\u5186/\u65e5</strong>\u3000\u2192\u3000\u6708 "+fmt(dy*22)+"\u5186\u3000\u2192\u3000\u5e74 "+fmt(dy*250)+"\u5186"}else if(d.type==="B"){var yr=Math.round(v.y*10000*(v.p/100));el2.innerHTML="\u5e74\u53ce "+fmt(v.y)+"\u4e07\u5186 \u00d7 "+v.p+"% = <strong>\u5e74\u9593 "+fmt(yr)+"\u5186\u306e\u524a\u6e1b\u898b\u8fbc\u307f</strong>"}else{var dy2=Math.round(v.w*1);el2.innerHTML=fmt(v.w)+"\u5186 \u00d7 1h/\u65e5 = <strong>"+fmt(dy2)+"\u5186/\u65e5</strong>\u3000\u2192\u3000\u6708 "+fmt(dy2*22)+"\u5186\u3000\u2192\u3000\u5e74 "+fmt(dy2*250)+"\u5186"}}
+function calcTotal(){var totalY=0,totalD=0,yearlyOnly=0;Array.from(ckd).forEach(function(i){totalY+=yearlyOf(i);totalD+=dailyOf(i);if(D[i].type==="B")yearlyOnly+=yearlyOf(i)});var totalM=totalD*22;document.getElementById("tv").textContent="\u00a5"+fmt(totalY)+" /\u5e74";var sub="";if(totalD>0&&yearlyOnly>0)sub="\uff08\u65e5\u984d\u30d9\u30fc\u30b9 \u00a5"+fmt(totalD)+"/\u65e5 \u00d7 250\u65e5 + \u5e74\u53ce\u30d9\u30fc\u30b9 \u00a5"+fmt(yearlyOnly)+"/\u5e74\uff09";else if(totalD>0)sub="\uff081\u65e5 \u00a5"+fmt(totalD)+" \u00d7 250\u65e5\u3000\u6708 \u00a5"+fmt(totalM)+"\uff09";else if(yearlyOnly>0)sub="\uff08\u5e74\u53ce\u30d9\u30fc\u30b9\u306e\u8a66\u7b97\uff09";document.getElementById("tss").textContent=sub;document.getElementById("vd").textContent=fmt(totalD);document.getElementById("vm").textContent=fmt(totalM);document.getElementById("vy").textContent=fmt(totalY);var extra=document.getElementById("vy-extra");if(yearlyOnly>0&&totalD>0)extra.textContent="\u203b \u5e74\u9593\u5408\u8a08\u306b\u306f\u3001\u65e5\u984d\u30d9\u30fc\u30b9\u306e\u524a\u6e1b\uff08\u00a5"+fmt(totalY-yearlyOnly)+"/\u5e74\uff09\u3068\u5e74\u53ce\u30d9\u30fc\u30b9\u306e\u30ea\u30b9\u30af\u524a\u6e1b\uff08\u00a5"+fmt(yearlyOnly)+"/\u5e74\uff09\u304c\u542b\u307e\u308c\u3066\u3044\u307e\u3059\u3002";else if(yearlyOnly>0)extra.textContent="\u203b \u5e74\u53ce\u30d9\u30fc\u30b9\u306e\u30ea\u30b9\u30af\u524a\u6e1b\u984d\u3067\u3059\u3002";else extra.textContent=""}
+function buildResults(){var n=ckd.size;document.getElementById("rs").innerHTML=n+'<span> / 10</span>';var msg,body;if(n<=3){msg="\u6539\u5584\u306e\u4f59\u5730\u304c\u3042\u308a\u305d\u3046\u3067\u3059";body="\u8a72\u5f53\u3057\u305f\u9805\u76ee\u306f\u3001\u65e2\u5b58\u306e\u30b7\u30b9\u30c6\u30e0\u3092\u5909\u3048\u305a\u306b\u3001\u4f5c\u696d\u30d5\u30ed\u30fc\u306e\u9014\u4e2d\u306bAI\u3092\u5165\u308c\u308b\u3060\u3051\u3067\u6539\u5584\u3067\u304d\u308b\u53ef\u80fd\u6027\u304c\u3042\u308a\u307e\u3059\u3002"}else if(n<=6){msg="\u8907\u6570\u306e\u696d\u52d9\u3067\u6539\u5584\u52b9\u679c\u304c\u671f\u5f85\u3067\u304d\u307e\u3059";body="\u3044\u304f\u3064\u304b\u306e\u696d\u52d9\u3067\u300c\u4eba\u304c\u3084\u3089\u306a\u304f\u3066\u3082\u3088\u3044\u4f5c\u696d\u300d\u306b\u6642\u9593\u3092\u53d6\u3089\u308c\u3066\u3044\u308b\u72b6\u614b\u3067\u3059\u3002\u65e2\u5b58\u306e\u74b0\u5883\u3092\u305d\u306e\u307e\u307e\u6d3b\u304b\u3057\u306a\u304c\u3089\u3001\u6bb5\u968e\u7684\u306b\u6539\u5584\u3067\u304d\u308b\u53ef\u80fd\u6027\u304c\u3042\u308a\u307e\u3059\u3002"}else{msg="\u65e9\u3081\u306e\u5bfe\u5fdc\u3092\u304a\u3059\u3059\u3081\u3044\u305f\u3057\u307e\u3059";body="\u300c\u63a2\u3059\u300d\u300c\u5199\u3059\u300d\u300c\u78ba\u8a8d\u3059\u308b\u300d\u3068\u3044\u3063\u305f\u4f5c\u696d\u306b\u591a\u304f\u306e\u6642\u9593\u304c\u4f7f\u308f\u308c\u3066\u3044\u308b\u3088\u3046\u3067\u3059\u3002\u512a\u5148\u5ea6\u306e\u9ad8\u3044\u3068\u3053\u308d\u304b\u3089\u4e00\u3064\u305a\u3064\u6539\u5584\u3057\u3066\u3044\u304f\u3053\u3068\u3092\u304a\u3059\u3059\u3081\u3057\u307e\u3059\u3002"}document.getElementById("rm").textContent=msg;document.getElementById("rbd").textContent=body;document.getElementById("advs").innerHTML=Array.from(ckd).sort(function(a,b){return a-b}).map(function(i){return'<div class="ai-i"><div class="ai-q">Q'+(i+1)+". "+D[i].q+'</div><div class="ai-p">'+D[i].prop+"</div></div>"}).join("")}
+function go(n){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("show")});document.getElementById("p"+n).classList.add("show");[0,1,2].forEach(function(i){document.getElementById("d"+i).className="sd"+(i<n-1?" done":"")+(i===n-1?" active":"")});var lbl=["\u30b9\u30c6\u30c3\u30d7 1 / 3 \u2500 \u5f53\u3066\u306f\u307e\u308b\u3082\u306e\u3092\u9078\u629e","\u30b9\u30c6\u30c3\u30d7 2 / 3 \u2500 \u6642\u7d66\u3068\u5de5\u6570\u3092\u8a2d\u5b9a","\u30b9\u30c6\u30c3\u30d7 3 / 3 \u2500 \u8a3a\u65ad\u7d50\u679c"];document.getElementById("slbl").textContent=lbl[n-1];if(n===2)buildSliders();if(n===3){calcTotal();buildResults()}window.scrollTo({top:0,behavior:"smooth"})}
+</script>
+</body>
+</html>
